@@ -1,0 +1,11 @@
+# Android / Repo build outputs
+.repo/
+out/
+.cache/
+ccache/
+.gradle/
+*.img
+*.zip
+*.tar
+*.tar.gz
+*.7z
