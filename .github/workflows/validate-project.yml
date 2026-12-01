@@ -1,0 +1,38 @@
+name: Validate BOOLY project files
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate XML manifests
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import xml.etree.ElementTree as ET
+
+          files = sorted(pathlib.Path(".").rglob("*.xml"))
+          if not files:
+              raise SystemExit("No XML files found")
+          for path in files:
+              if ".git" in path.parts or ".repo" in path.parts:
+                  continue
+              ET.parse(path)
+              print(f"OK: {path}")
+          PY
+      - name: Confirm device identity and no-build policy
+        run: |
+          grep -q "SM-G610F" docs/DEVICE_STATUS.md
+          grep -q "NOT IMPLEMENTED" docs/NO_VIBRATION.md
+          echo "Project metadata validated. No ROM build was started."
