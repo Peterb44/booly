@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <!--
+      BOOLY OS device manifest overlay.
+
+      Deliberately no device/kernel/vendor projects are declared yet.
+      The previously identified on7xelte repositories use older Android
+      branches and must not be silently treated as Android 16-ready.
+
+      Add <remote> and <project> entries only after checking:
+        1. the repository exists and is accessible;
+        2. the selected branch contains Android 16/lineage-23.2 adaptations;
+        3. device, kernel and vendor revisions are mutually compatible.
+
+      The platform source is initialized from:
+        https://github.com/LineageOS/android (lineage-23.2)
+    -->
+</manifest>
